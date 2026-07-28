@@ -1,0 +1,44 @@
+# Config used by the test suite — mock provider only, so tests need no API keys.
+auth_required: true
+
+routes:
+  good:
+    - {provider: mock, model: mock-good}
+  fallback:                      # first fails (retryable) -> second serves
+    - {provider: mock, model: mock-fail}
+    - {provider: mock, model: mock-good}
+  badrequest:                    # non-retryable: router must NOT fall back
+    - {provider: mock, model: mock-badrequest}
+    - {provider: mock, model: mock-good}
+  allfail:
+    - {provider: mock, model: mock-fail}
+  missingprovider:
+    - {provider: nope, model: whatever}
+
+pricing:
+  mock-good: {input: 1.00, output: 2.00}
+
+cache:
+  enabled: true
+  ttl_seconds: 60
+  max_entries: 100
+
+rate_limit:
+  enabled: false
+  requests_per_minute: 2
+
+budgets:
+  default:
+    monthly_usd: 0
+  teams:
+    poor:
+      monthly_usd: 0.0000001
+      hard_limit: true
+    soft:
+      monthly_usd: 0.0000001
+      hard_limit: false
+
+keys:
+  - {key: k-test, team: testers}
+  - {key: k-poor, team: poor}
+  - {key: k-soft, team: soft}

@@ -1,0 +1,106 @@
+# ============================================================================
+# AI Model Gateway — configuration
+#
+# Everything here is data: add a model, a provider, a team or a budget without
+# touching code. Secrets are NEVER stored here — providers read them from the
+# environment (see .env.example).
+#
+# Ships with `demo-*` routes backed by the mock provider so the gateway runs,
+# demos and tests end-to-end with NO API keys.
+# ============================================================================
+
+auth_required: true
+
+# ---------------------------------------------------------------------------
+# routes: virtual model name -> ordered fallback chain
+# Clients call the virtual name; the gateway picks the first target that works.
+# ---------------------------------------------------------------------------
+routes:
+  # --- demo routes: no API keys needed -------------------------------------
+  demo:                       # always succeeds
+    - {provider: mock, model: mock-good}
+
+  demo-fallback:              # first target always fails -> proves fallback
+    - {provider: mock, model: mock-fail}
+    - {provider: mock, model: mock-good}
+
+  demo-degraded:              # two failures, then a "local" model saves the day
+    - {provider: mock, model: mock-fail}
+    - {provider: mock, model: mock-slow}
+
+  demo-nofallback:            # first target 4xx -> router must STOP, not fall back
+    - {provider: mock, model: mock-badrequest}
+    - {provider: mock, model: mock-good}
+
+  # --- real routes: enabled by setting the matching env vars ---------------
+  smart:                      # highest quality, with cross-provider fallback
+    - {provider: anthropic, model: claude-opus-4-8}
+    - {provider: openai,    model: gpt-4o}
+    - {provider: ollama,    model: llama3.2}      # free local last resort
+
+  fast:                       # cheap + quick
+    - {provider: openai,    model: gpt-4o-mini}
+    - {provider: anthropic, model: claude-haiku-4-5}
+
+  local:                      # fully offline via Ollama
+    - {provider: ollama,    model: llama3.2}
+
+# ---------------------------------------------------------------------------
+# pricing: USD per 1M tokens — drives cost metering and budget enforcement.
+# Keep in sync with your providers' price lists.
+# ---------------------------------------------------------------------------
+pricing:
+  claude-opus-4-8:   {input: 5.00,  output: 25.00}
+  claude-haiku-4-5:  {input: 1.00,  output: 5.00}
+  gpt-4o:            {input: 2.50,  output: 10.00}
+  gpt-4o-mini:       {input: 0.15,  output: 0.60}
+  llama3.2:          {input: 0.00,  output: 0.00}   # self-hosted = no token cost
+  # Mock models are priced so demos/benchmarks show realistic dollar figures.
+  mock-good:         {input: 2.50,  output: 10.00}
+  mock-slow:         {input: 2.50,  output: 10.00}
+  mock-fail:         {input: 0.00,  output: 0.00}
+
+# ---------------------------------------------------------------------------
+# cache: exact-match response cache (biggest cost lever)
+# ---------------------------------------------------------------------------
+cache:
+  enabled: true
+  ttl_seconds: 900
+  max_entries: 5000
+
+# ---------------------------------------------------------------------------
+# rate_limit: sliding window, per team
+# ---------------------------------------------------------------------------
+rate_limit:
+  enabled: true
+  requests_per_minute: 120
+
+# ---------------------------------------------------------------------------
+# budgets: month-to-date USD caps. hard_limit=true rejects with HTTP 402.
+# ---------------------------------------------------------------------------
+budgets:
+  default:
+    monthly_usd: 50
+    hard_limit: true
+  teams:
+    demo:
+      monthly_usd: 0          # 0 = unlimited (so demos never get blocked)
+    platform:
+      monthly_usd: 500
+      hard_limit: true
+    research:
+      monthly_usd: 100
+      hard_limit: false       # warn-only: track but never block
+    demo-tight:
+      monthly_usd: 0.0001     # deliberately tiny so `make demo` can show HTTP 402
+      hard_limit: true
+
+# ---------------------------------------------------------------------------
+# keys: virtual API keys handed to callers, mapped to a team for cost + budget.
+# Rotate by editing this list. Real deployments should load these from a vault.
+# ---------------------------------------------------------------------------
+keys:
+  - {key: sk-gw-demo,     team: demo}
+  - {key: sk-gw-platform, team: platform}
+  - {key: sk-gw-research, team: research}
+  - {key: sk-gw-tight,    team: demo-tight}   # used by the budget demo

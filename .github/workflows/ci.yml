@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: tests (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run test suite
+        run: pytest -q
+
+      - name: Run demo (proves the gateway works end-to-end, no API keys)
+        run: python demo/demo.py
+
+      - name: Run benchmark
+        run: python bench/benchmark.py --requests 300
+
+  docker:
+    name: docker build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t ai-model-gateway:ci .
+      - name: Smoke-test the container
+        run: |
+          docker run -d --name gw -p 8080:8080 ai-model-gateway:ci
+          for i in $(seq 1 20); do
+            if curl -sf http://localhost:8080/healthz > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -sf http://localhost:8080/healthz
+          curl -sf -X POST http://localhost:8080/v1/chat/completions \
+            -H "Authorization: Bearer sk-gw-demo" \
+            -H "Content-Type: application/json" \
+            -d '{"model":"demo","messages":[{"role":"user","content":"ci smoke test"}]}'
+          docker rm -f gw
