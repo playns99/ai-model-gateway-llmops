@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="900" height="420" fill="#fbf9f4"/>
+  <text x="40" y="42" font-size="17" font-weight="700" fill="#1f2430">Automatic fallback — the app never notices</text>
+  <text x="40" y="64" font-size="11.5" fill="#6b7280">One request for the virtual model “smart”. Two providers are having a bad day.</text>
+
+  <!-- app -->
+  <rect x="40" y="152" width="130" height="60" rx="12" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="105" y="179" font-size="13.5" font-weight="600" fill="#1f2430" text-anchor="middle">Your app</text>
+  <text x="105" y="197" font-size="11.5" fill="#6b7280" text-anchor="middle">asks once</text>
+  <line x1="172" y1="182" x2="208" y2="182" stroke="#9aa1b1" stroke-width="2"/>
+  <polygon points="208,177 218,182 208,187" fill="#9aa1b1"/>
+
+  <!-- gateway -->
+  <rect x="222" y="134" width="120" height="96" rx="12" fill="#b4531f"/>
+  <text x="282" y="174" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">GATEWAY</text>
+  <text x="282" y="194" font-size="10.5" fill="#f6ddcd" text-anchor="middle">tries in order</text>
+
+  <!-- attempt 1 -->
+  <line x1="344" y1="154" x2="412" y2="118" stroke="#9aa1b1" stroke-width="2"/>
+  <polygon points="410,111 422,113 412,123" fill="#9aa1b1"/>
+  <circle cx="404" cy="104" r="11" fill="#b03a2e"/>
+  <text x="404" y="109" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <rect x="432" y="80" width="240" height="52" rx="10" fill="#fdf1ef" stroke="#eec9c2" stroke-width="1.5"/>
+  <text x="452" y="103" font-size="13.5" font-weight="600" fill="#1f2430">Anthropic · Claude</text>
+  <text x="452" y="121" font-size="11.5" fill="#6b7280">✗  503 — provider outage</text>
+  <text x="688" y="111" font-size="12" fill="#b03a2e">retryable → next</text>
+
+  <!-- attempt 2 -->
+  <line x1="344" y1="182" x2="412" y2="182" stroke="#9aa1b1" stroke-width="2"/>
+  <polygon points="412,177 422,182 412,187" fill="#9aa1b1"/>
+  <circle cx="404" cy="174" r="11" fill="#b03a2e"/>
+  <text x="404" y="179" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <rect x="432" y="156" width="240" height="52" rx="10" fill="#fdf1ef" stroke="#eec9c2" stroke-width="1.5"/>
+  <text x="452" y="179" font-size="13.5" font-weight="600" fill="#1f2430">OpenAI · GPT-4o</text>
+  <text x="452" y="197" font-size="11.5" fill="#6b7280">✗  timeout</text>
+  <text x="688" y="187" font-size="12" fill="#b03a2e">retryable → next</text>
+
+  <!-- attempt 3 -->
+  <line x1="344" y1="210" x2="412" y2="248" stroke="#9aa1b1" stroke-width="2"/>
+  <polygon points="410,241 422,253 410,253" fill="#9aa1b1"/>
+  <circle cx="404" cy="258" r="11" fill="#2e753b"/>
+  <text x="404" y="263" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <rect x="432" y="232" width="240" height="52" rx="10" fill="#f0f7f0" stroke="#c9e0c9" stroke-width="1.5"/>
+  <text x="452" y="255" font-size="13.5" font-weight="600" fill="#1f2430">Ollama · Llama (local)</text>
+  <text x="452" y="273" font-size="11.5" fill="#6b7280">✓  answered — and it’s free</text>
+  <text x="688" y="263" font-size="12" fill="#2e753b">served ✓</text>
+
+  <!-- outcome -->
+  <rect x="40" y="308" width="820" height="62" rx="12" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="62" y="332" font-size="13.5" font-weight="600" fill="#1f2430">The app got a normal 200 and never knew anything went wrong.</text>
+  <text x="62" y="354" font-size="11.5" fill="#6b7280">The response carries the receipt:  provider = ollama · attempts = 3 · fallback_used = true · cost = $0.00</text>
+
+  <text x="40" y="398" font-size="11.5" fill="#6b7280">One deliberate exception: on a 4xx (“your request is malformed”) the gateway stops instead of retrying — another vendor would reject it too.</text>
+</svg>

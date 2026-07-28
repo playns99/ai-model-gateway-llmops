@@ -10,6 +10,8 @@ LLM calls are easy to make and hard to *operate*. In production you quickly need
 answers to: What happens when a provider has an outage? Who is spending what?
 Why is p95 latency 4 seconds? Can we cut the bill without changing the app?
 
+![Without a gateway vs with one](docs/images/01-before-after.svg)
+
 This gateway is the control plane that answers those questions. Point your
 existing OpenAI client at it and change nothing else:
 
@@ -32,6 +34,8 @@ Llama when both are down. The application never knows.
 
 Reproducible on any laptop with `make bench` (no API keys, no spend):
 1,000 requests, 40% repeated prompts, 8ms simulated upstream.
+
+![Benchmark: cost, latency and throughput with the cache off vs on](docs/images/04-benchmark.svg)
 
 | Metric | Cache OFF | Cache ON | Δ |
 |---|---:|---:|---|
@@ -63,35 +67,19 @@ Reproducible on any laptop with `make bench` (no API keys, no spend):
 
 ## Architecture
 
-```
-                       ┌──────────────────────────────────────────────┐
-  OpenAI SDK  ────────▶│  POST /v1/chat/completions   (OpenAI-shaped)  │
-  curl / LangChain     └───────────────────┬──────────────────────────┘
-                                           │
-                    ┌──────────────────────▼───────────────────────┐
-                    │  auth  →  rate limit  →  budget check        │  402 / 429
-                    └──────────────────────┬───────────────────────┘
-                                           │
-                    ┌──────────────────────▼───────────────────────┐
-                    │                 ROUTER                       │
-                    │  1. cache lookup ─── hit ──▶ return ($0, ~0ms)│
-                    │  2. resolve virtual model → target chain      │
-                    │  3. try target → retryable error? → next      │
-                    │  4. price, meter, cache, record               │
-                    └───┬───────────┬───────────┬──────────┬────────┘
-                        │           │           │          │
-                   ┌────▼───┐ ┌─────▼────┐ ┌────▼────┐ ┌───▼────┐
-                   │Anthropic│ │  OpenAI  │ │  Azure  │ │ Ollama │  ← providers
-                   └────────┘ └──────────┘ └─────────┘ └────────┘
-                        │
-     ┌──────────────────┴───────────────────────────────────────┐
-     │  usage ledger (SQLite)   ·   Prometheus /metrics          │
-     │  → cost by team/model    ·   latency, errors, hit rate    │
-     └───────────────────────────────────────────────────────────┘
-```
+![Request flow: doorman → router → providers → ledger and metrics](docs/images/02-architecture.svg)
 
 **Design principle:** everything operational is *configuration*, not code. Adding
 a model, a provider, a team or a budget is a YAML edit.
+
+### Fallback, in detail
+
+![Automatic fallback across three providers](docs/images/03-fallback.svg)
+
+The rule that makes this safe rather than expensive: **a 5xx/timeout/429 means
+"try someone else"; a 4xx means "stop"**. A malformed request is *your* bug —
+retrying it against three more vendors just buys three more rejections. So the
+router falls back on retryable failures only, and fails fast on the rest.
 
 ---
 

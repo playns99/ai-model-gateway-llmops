@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="900" height="620" fill="#fbf9f4"/>
+  <text x="40" y="40" font-size="17" font-weight="700" fill="#1f2430">How a request flows through the gateway</text>
+
+  <!-- client -->
+  <rect x="290" y="62" width="320" height="54" rx="12" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="450" y="85" font-size="13.5" font-weight="600" fill="#1f2430" text-anchor="middle">Your app · OpenAI SDK, curl, LangChain</text>
+  <text x="450" y="104" font-size="11.5" font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" fill="#6b7280" text-anchor="middle">POST /v1/chat/completions   model: "smart"</text>
+  <line x1="450" y1="118" x2="450" y2="134" stroke="#9aa1b1" stroke-width="2"/>
+  <polygon points="444,134 456,134 450,144" fill="#9aa1b1"/>
+
+  <!-- doorman -->
+  <rect x="150" y="148" width="600" height="66" rx="12" fill="#fff6ef" stroke="#e8c9b2" stroke-width="1.5"/>
+  <text x="172" y="172" font-size="11" font-weight="700" letter-spacing="1.2" fill="#b4531f">THE DOORMAN</text>
+  <text x="172" y="196" font-size="12.5" fill="#1f2430">Who are you?  →  Over your rate limit?  →  Any budget left?</text>
+  <text x="726" y="170" font-size="11" fill="#b03a2e" text-anchor="end">401</text>
+  <text x="726" y="186" font-size="11" fill="#b03a2e" text-anchor="end">429</text>
+  <text x="726" y="202" font-size="11" fill="#b03a2e" text-anchor="end">402</text>
+  <line x1="450" y1="216" x2="450" y2="232" stroke="#9aa1b1" stroke-width="2"/>
+  <polygon points="444,232 456,232 450,242" fill="#9aa1b1"/>
+
+  <!-- router -->
+  <rect x="90" y="246" width="720" height="196" rx="14" fill="#ffffff" stroke="#b4531f" stroke-width="2"/>
+  <text x="112" y="272" font-size="11" font-weight="700" letter-spacing="1.2" fill="#b4531f">THE ROUTER — the brain</text>
+
+  <rect x="112" y="286" width="320" height="44" rx="9" fill="#f0f7f0" stroke="#c9e0c9" stroke-width="1.2"/>
+  <text x="130" y="306" font-size="12.5" fill="#1f2430">1 · Seen this exact question before?</text>
+  <text x="130" y="322" font-size="11" fill="#6b7280">yes → answer instantly, $0.00, no upstream call</text>
+
+  <rect x="112" y="338" width="320" height="44" rx="9" fill="#f7f5f0" stroke="#e0d9cb" stroke-width="1.2"/>
+  <text x="130" y="358" font-size="12.5" fill="#1f2430">2 · Resolve "smart" → provider chain</text>
+  <text x="130" y="374" font-size="11" fill="#6b7280">Claude → GPT-4o → local Llama</text>
+
+  <rect x="448" y="286" width="340" height="44" rx="9" fill="#f7f5f0" stroke="#e0d9cb" stroke-width="1.2"/>
+  <text x="466" y="306" font-size="12.5" fill="#1f2430">3 · Try each in order until one answers</text>
+  <text x="466" y="322" font-size="11" fill="#6b7280">down/timeout → next   ·   bad request → stop</text>
+
+  <rect x="448" y="338" width="340" height="44" rx="9" fill="#f7f5f0" stroke="#e0d9cb" stroke-width="1.2"/>
+  <text x="466" y="358" font-size="12.5" fill="#1f2430">4 · Price it, cache it, record it</text>
+  <text x="466" y="374" font-size="11" fill="#6b7280">cost from your price list → written to the ledger</text>
+
+  <text x="112" y="406" font-size="11" fill="#6b7280">Driven entirely by config/gateway.yaml — adding a model, team or budget needs no code change.</text>
+  <text x="112" y="424" font-size="11" fill="#6b7280">The app always sees one stable response shape, whichever provider served it.</text>
+
+  <line x1="450" y1="444" x2="450" y2="458" stroke="#9aa1b1" stroke-width="2"/>
+  <polygon points="444,458 456,458 450,468" fill="#9aa1b1"/>
+
+  <!-- providers -->
+  <rect x="70"  y="472" width="180" height="46" rx="10" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="160" y="501" font-size="13.5" font-weight="600" fill="#1f2430" text-anchor="middle">Anthropic</text>
+  <rect x="270" y="472" width="180" height="46" rx="10" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="360" y="501" font-size="13.5" font-weight="600" fill="#1f2430" text-anchor="middle">OpenAI</text>
+  <rect x="470" y="472" width="180" height="46" rx="10" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="560" y="501" font-size="13.5" font-weight="600" fill="#1f2430" text-anchor="middle">Azure OpenAI</text>
+  <rect x="670" y="472" width="160" height="46" rx="10" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="750" y="501" font-size="13.5" font-weight="600" fill="#1f2430" text-anchor="middle">Ollama (free)</text>
+
+  <!-- outputs -->
+  <line x1="250" y1="524" x2="250" y2="542" stroke="#2e753b" stroke-width="2"/>
+  <polygon points="244,542 256,542 250,552" fill="#2e753b"/>
+  <rect x="70" y="556" width="360" height="50" rx="10" fill="#f0f7f0" stroke="#c9e0c9" stroke-width="1.5"/>
+  <text x="90" y="578" font-size="13.5" font-weight="600" fill="#1f2430">Usage ledger</text>
+  <text x="90" y="596" font-size="11" fill="#6b7280">every request priced · who spent what, by team and model</text>
+
+  <line x1="650" y1="524" x2="650" y2="542" stroke="#2e753b" stroke-width="2"/>
+  <polygon points="644,542 656,542 650,552" fill="#2e753b"/>
+  <rect x="470" y="556" width="360" height="50" rx="10" fill="#f0f7f0" stroke="#c9e0c9" stroke-width="1.5"/>
+  <text x="490" y="578" font-size="13.5" font-weight="600" fill="#1f2430">Live metrics (Prometheus)</text>
+  <text x="490" y="596" font-size="11" fill="#6b7280">latency · errors · cache hits · fallbacks · $ spent</text>
+</svg>

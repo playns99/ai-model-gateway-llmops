@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 510" width="900" height="510" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="900" height="510" fill="#fbf9f4"/>
+
+  <!-- ================= BEFORE ================= -->
+  <text x="40" y="46" font-size="13" font-weight="700" letter-spacing="1.6" fill="#b03a2e">WITHOUT A GATEWAY</text>
+  <line x1="40" y1="58" x2="860" y2="58" stroke="#e8e2d6" stroke-width="1"/>
+
+  <rect x="40" y="84" width="170" height="64" rx="12" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="125" y="112" font-size="14" font-weight="600" fill="#1f2430" text-anchor="middle">Your app</text>
+  <text x="125" y="131" font-size="11" fill="#6b7280" text-anchor="middle">hard-coded to one vendor</text>
+
+  <line x1="212" y1="116" x2="314" y2="116" stroke="#9aa1b1" stroke-width="2"/>
+  <polygon points="314,111 324,116 314,121" fill="#9aa1b1"/>
+
+  <rect x="330" y="84" width="170" height="64" rx="12" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="415" y="121" font-size="14" font-weight="600" fill="#1f2430" text-anchor="middle">One AI provider</text>
+
+  <text x="540" y="98"  font-size="13" fill="#b03a2e">✗  Provider outage → your app is down</text>
+  <text x="540" y="122" font-size="13" fill="#b03a2e">✗  Switch models → change your code</text>
+  <text x="540" y="146" font-size="13" fill="#b03a2e">✗  Bill arrives → who spent what?</text>
+  <text x="540" y="170" font-size="13" fill="#b03a2e">✗  Same question 500× → pay 500×</text>
+
+  <!-- ================= AFTER ================= -->
+  <text x="40" y="250" font-size="13" font-weight="700" letter-spacing="1.6" fill="#1f7a74">WITH THE GATEWAY</text>
+  <line x1="40" y1="262" x2="860" y2="262" stroke="#e8e2d6" stroke-width="1"/>
+
+  <rect x="40" y="300" width="150" height="64" rx="12" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="115" y="328" font-size="14" font-weight="600" fill="#1f2430" text-anchor="middle">Your app</text>
+  <text x="115" y="347" font-size="11" fill="#6b7280" text-anchor="middle">one address, forever</text>
+
+  <line x1="192" y1="332" x2="248" y2="332" stroke="#b4531f" stroke-width="2.5"/>
+  <polygon points="248,326 259,332 248,338" fill="#b4531f"/>
+
+  <rect x="264" y="286" width="192" height="94" rx="14" fill="#b4531f"/>
+  <text x="360" y="318" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">YOUR GATEWAY</text>
+  <text x="360" y="340" font-size="11" fill="#f6ddcd" text-anchor="middle">routes · retries · caches</text>
+  <text x="360" y="357" font-size="11" fill="#f6ddcd" text-anchor="middle">meters cost · enforces budgets</text>
+
+  <line x1="458" y1="332" x2="580" y2="288" stroke="#9aa1b1" stroke-width="2"/>
+  <polygon points="578,281 590,286 577,292" fill="#9aa1b1"/>
+  <line x1="458" y1="332" x2="582" y2="330" stroke="#9aa1b1" stroke-width="2"/>
+  <polygon points="581,325 592,331 581,337" fill="#9aa1b1"/>
+  <line x1="458" y1="332" x2="580" y2="376" stroke="#9aa1b1" stroke-width="2"/>
+  <polygon points="577,371 590,377 578,383" fill="#9aa1b1"/>
+  <line x1="458" y1="332" x2="576" y2="420" stroke="#9aa1b1" stroke-width="2"/>
+  <polygon points="573,414 587,424 572,426" fill="#9aa1b1"/>
+
+  <rect x="596" y="266" width="184" height="40" rx="9" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="688" y="291" font-size="13.5" font-weight="600" fill="#1f2430" text-anchor="middle">Anthropic · Claude</text>
+
+  <rect x="596" y="312" width="184" height="40" rx="9" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="688" y="337" font-size="13.5" font-weight="600" fill="#1f2430" text-anchor="middle">OpenAI · GPT</text>
+
+  <rect x="596" y="358" width="184" height="40" rx="9" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="688" y="383" font-size="13.5" font-weight="600" fill="#1f2430" text-anchor="middle">Azure OpenAI</text>
+
+  <rect x="596" y="404" width="184" height="46" rx="9" fill="#ffffff" stroke="#e0d9cb" stroke-width="1.5"/>
+  <text x="688" y="424" font-size="13.5" font-weight="600" fill="#1f2430" text-anchor="middle">Ollama · local</text>
+  <text x="688" y="440" font-size="11" fill="#6b7280" text-anchor="middle">free, on your machine</text>
+
+  <text x="40" y="404" font-size="13" fill="#2e753b">✓  One provider dies → traffic moves itself</text>
+  <text x="40" y="428" font-size="13" fill="#2e753b">✓  Switch models with a config line</text>
+  <text x="40" y="452" font-size="13" fill="#2e753b">✓  Every request priced, per team</text>
+  <text x="40" y="476" font-size="13" fill="#2e753b">✓  Repeat questions served free from cache</text>
+</svg>
