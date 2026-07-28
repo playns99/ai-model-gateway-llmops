@@ -19,3 +19,8 @@ data/
 .DS_Store
 .idea/
 .vscode/
+
+# Blog drafts + diagrams — authored here, published on the website.
+# Remove this line if you'd rather ship the post and images with the repo
+# (the README could then embed blog/images/*.svg instead of ASCII diagrams).
+blog/
